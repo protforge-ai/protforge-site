@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ProtForge + Axiom InSilico · Socio técnico para consorcios de salud</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  :root { --ink:#16202b; --muted:#5a6672; --accent:#0f6b5c; --line:#d9e0e5; --soft:#f2f6f5; }
+  * { box-sizing: border-box; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr !important; } }
+  @media screen { body { max-width: 860px; margin: 32px auto !important; padding: 0 20px; } }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.3pt; line-height: 1.42; margin: 0; background:#fff; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 12px; }
+  h1 { font-size: 17pt; margin: 0 0 3px; letter-spacing: -0.2px; }
+  .sub { color: var(--muted); font-size: 10.5pt; margin: 0; }
+  h2 { font-size: 11pt; color: var(--accent); text-transform: uppercase; letter-spacing: .6px; margin: 14px 0 6px; }
+  p { margin: 0 0 6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; }
+  .card h3 { margin: 0 0 4px; font-size: 11pt; }
+  .card .who { color: var(--muted); font-size: 9.3pt; margin-bottom: 5px; }
+  ul { margin: 0; padding-left: 16px; }
+  li { margin: 0 0 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+  td, th { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 9pt; }
+  td:first-child { font-weight: 600; width: 30%; }
+  footer { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 7px; font-size: 9.5pt; color: var(--muted); display:flex; justify-content: space-between; gap: 12px; }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Socio técnico para consorcios de salud con IA o con estudio clínico</h1>
+  <p class="sub">ProtForge (validación de IA y Reglamento de IA) + Axiom InSilico (bioestadística y datos clínicos) · España</p>
+</header>
+
+<p>Muchos proyectos de salud financiados (Misiones, CDTI en cooperación, AVI, Horizon Europe) tienen un modelo de IA que hay que validar, un estudio clínico que hay que analizar, o las dos cosas. Es justo ahí donde los consorcios suelen ir cortos de perfil técnico. Podemos entrar como socio que lidera un paquete de trabajo, como subcontrata o como apoyo directo a una empresa.</p>
+
+<div class="cols">
+  <div class="card">
+    <h3>ProtForge</h3>
+    <div class="who">Ingeniería y evaluación de IA · Guillermo Llopis</div>
+    <ul>
+      <li>Diseño de la validación de modelos de IA antes de su uso clínico: métricas, conjuntos de prueba, validación externa, sesgo entre grupos.</li>
+      <li>Evaluación de modelos de lenguaje: detección de respuestas inventadas (línea de investigación doctoral).</li>
+      <li>Reglamento europeo de IA: clasificación, documentación técnica y gestión de riesgos para IA de alto riesgo, que incluye casi toda la IA sanitaria.</li>
+      <li>Desarrollo de sistemas de IA en producción (agentes, RAG, evaluación automática).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Axiom InSilico</h3>
+    <div class="who">Bioestadística y ciencia de datos clínica · Barcelona</div>
+    <ul>
+      <li>Planes de análisis estadístico, análisis intermedios y finales, cálculo de tamaño muestral.</li>
+      <li>Modelos diagnósticos, pronósticos y de supervivencia; estudios de rendimiento diagnóstico (IVDR).</li>
+      <li>Ómica (RNA-seq, microbioma) y modelado in silico.</li>
+      <li><b>Arion</b>: eCRF/EDC alojado en la UE (construcción desde el protocolo, queries, SDV, ePRO por SMS, estadística integrada), también para ensayos de investigador.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Cómo encajamos en un consorcio</h2>
+<table>
+  <tr><th>Necesidad del proyecto</th><th>Qué aportamos</th></tr>
+  <tr><td>Un modelo de IA que llegará a pacientes</td><td>Paquete de trabajo de validación técnica y clínica del modelo y documentación del Reglamento de IA para el marcado CE.</td></tr>
+  <tr><td>Un ensayo o estudio clínico</td><td>Plan de análisis, gestión de datos con Arion, análisis y apoyo en la redacción de resultados.</td></tr>
+  <tr><td>Un estudio de rendimiento diagnóstico (IVD)</td><td>Diseño estadístico, sensibilidad y especificidad con intervalos, curvas ROC y calibración; paquete de evidencia para IVDR.</td></tr>
+  <tr><td>Un sistema con IA generativa (asistentes, resúmenes, informes)</td><td>Medición de errores y alucinaciones sobre datos reales y diseño de la supervisión humana.</td></tr>
+  <tr><td>Una empresa que ya usa IA y necesita cumplir</td><td>Diagnóstico del Reglamento de IA en dos semanas: 4.900 € + IVA, hasta cinco sistemas.</td></tr>
+</table>
+
+<h2>Trayectoria</h2>
+<p>Guillermo Llopis fundó ProtForge como biotech de diseño de anticuerpos con IA (socio de BIOVAL) y hoy la dirige como práctica de ingeniería y evaluación de IA. Ha sido CTO de dos startups, profesor de Machine Learning, Deep Learning y NLP en la Universidad de Groningen, y su investigación doctoral trata la detección de alucinaciones en modelos de lenguaje. Publica sus evaluaciones en abierto: <i>groundcheck</i> (github.com/protforge-ai/groundcheck) compara detectores de alucinaciones sobre el banco de pruebas RAGTruth.</p>
+
+<p style="margin-top:12px"><a href="ProtForge-Axiom-consorcios-salud.pdf">Descargar en PDF</a></p>
+<footer>
+  <div><b>Guillermo Llopis</b> · ProtForge SL<br>guillermollopis@protforge.com · +34 636 873 210 · protforge.com</div>
+  <div style="text-align:right">Axiom InSilico<br>axiominsilico.com</div>
+</footer>
+</body>
+</html>
