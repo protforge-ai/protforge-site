@@ -61,4 +61,18 @@
   <url><loc>https://protforge.com/es/chatbot-ia-empresas/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://protforge.com/es/agentes-ia-empresas/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://protforge.com/en/eu-ai-act-for-us-companies/</loc><lastmod>2026-11-21</lastmod></url>
+  <url>
+    <loc>https://protforge.com/es/formacion-claude-code/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://protforge.com/es/formacion-claude-code/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protforge.com/en/claude-code-training/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protforge.com/en/claude-code-training/"/>
+  </url>
+  <url>
+    <loc>https://protforge.com/en/claude-code-training/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://protforge.com/es/formacion-claude-code/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://protforge.com/en/claude-code-training/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://protforge.com/en/claude-code-training/"/>
+  </url>
 </urlset>

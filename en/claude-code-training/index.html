@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code and AI agents training for development teams | ProtForge</title>
+<link rel="canonical" href="https://protforge.com/en/claude-code-training/">
+<link rel="alternate" hreflang="es" href="https://protforge.com/es/formacion-claude-code/">
+<link rel="alternate" hreflang="en" href="https://protforge.com/en/claude-code-training/">
+<link rel="alternate" hreflang="x-default" href="https://protforge.com/en/claude-code-training/">
+<meta name="description" content="In-company Claude Code training for development teams: a 16-hour hands-on course on your own repo, and shared team agents. Course from €3,900 + VAT.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Claude Code and AI agents training for development teams | ProtForge">
+<meta property="og:description" content="A 16-hour in-company Claude Code course with hands-on labs on your own repository, plus setup of shared agents for the team. From €3,900 + VAT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://protforge.com/en/claude-code-training/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F4F3;
+    --ink:#0F2420;
+    --ink-2:#3B4E49;
+    --line:#C9D2CE;
+    --cobalt:#1E3FB8;
+    --flag:#C8471B;
+    --ok:#1D7A4E;
+    --mark:#FFF1C2;
+    --max:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1B18; --ink:#EDF2EF; --ink-2:#A9B8B2; --line:#2A3D37; --cobalt:#8FA8FF; --flag:#FF8A5B; --ok:#5CC48E; --mark:#3A3414;
+    }
+  }
+  :root[data-theme="dark"]{ --paper:#0F1B18; --ink:#EDF2EF; --ink-2:#A9B8B2; --line:#2A3D37; --cobalt:#8FA8FF; --flag:#FF8A5B; --ok:#5CC48E; --mark:#3A3414; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 32px}}
+
+  header.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0 0}
+  .wordmark{font-family:"Instrument Serif",Georgia,serif;font-size:28px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+  .wordmark em{font-style:italic;color:var(--cobalt)}
+  nav a{margin-left:22px;font-size:15px;color:var(--ink-2);text-decoration:none}
+  nav a:hover{color:var(--ink);text-decoration:underline}
+  @media(max-width:600px){nav a{margin-left:14px;font-size:14px}}
+
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+  .hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,6.2vw,74px);line-height:1.02;letter-spacing:-.015em;margin:0 0 26px;max-width:16ch}
+  .hero p.lede{font-size:clamp(18px,2vw,21px);max-width:58ch;color:var(--ink-2);margin:0 0 34px}
+  .cta{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:4px;text-decoration:none;font-weight:500;font-size:16px}
+  .cta:hover{background:var(--cobalt)}
+  .cta.secondary{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:12px}
+  .cta.secondary:hover{background:transparent;color:var(--cobalt);border-color:var(--cobalt)}
+
+  /* the trace: one answer, three claims, one flagged */
+  .trace{margin-top:56px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--paper) 70%,white 30%);overflow:hidden}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .trace{background:color-mix(in srgb,var(--paper) 80%,black 20%)} }
+  .trace .bar{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+  .trace .body{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:760px){.trace .body{grid-template-columns:1.2fr 1fr}}
+  .trace .answer{padding:22px 20px;font-size:17px;line-height:1.7}
+  .trace .answer s{text-decoration:none}
+  .claim{padding:1px 3px;border-radius:3px;border-bottom:2px solid var(--ok)}
+  .claim.flagged{background:var(--mark);border-bottom-color:var(--flag)}
+  .trace .sources{border-top:1px solid var(--line);padding:18px 20px;font-size:14.5px;line-height:1.5}
+  @media(min-width:760px){.trace .sources{border-top:0;border-left:1px solid var(--line)}}
+  .trace .sources ol{margin:0;padding-left:20px}
+  .trace .sources li{margin:0 0 10px;color:var(--ink-2)}
+  .trace .sources li b{color:var(--ink);font-weight:600}
+  .trace .sources li.bad b{color:var(--flag)}
+  .trace .sources li.bad{color:var(--flag)}
+  .sup{font-size:11px;vertical-align:super;color:var(--cobalt);margin-left:1px}
+  .sup.bad{color:var(--flag)}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+  section p.intro{color:var(--ink-2);max-width:62ch;margin:0 0 40px;font-size:18px}
+
+  .services{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .service{display:grid;grid-template-columns:1fr;gap:10px;padding:28px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:760px){.service{grid-template-columns:260px 1fr 180px;gap:32px}}
+  .service h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;margin:0;line-height:1.15}
+  .service p{margin:0 0 8px;max-width:60ch}
+  .service ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2)}
+  .service ul li{margin:4px 0}
+  .service .terms{color:var(--ink-2);font-size:15px}
+  .service .terms b{display:block;color:var(--ink);font-weight:600;font-size:17px}
+
+
+  .practices{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .practice{display:grid;grid-template-columns:1fr;gap:10px;padding:28px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:760px){.practice{grid-template-columns:300px 1fr;gap:40px}}
+  .practice h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;margin:0 0 6px;line-height:1.15}
+  .practice .who{color:var(--ink-2);font-size:15px;margin:0}
+  .practice p{margin:0 0 10px;max-width:62ch}
+  .practice .proof{font-size:14.5px;color:var(--ink-2);border-left:2px solid var(--line);padding-left:12px;margin-top:6px}
+  .practice .proof b{color:var(--ink);font-weight:600}
+  .aside{color:var(--ink-2);font-size:15px;margin:22px 0 0}
+  .cases{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:760px){.cases{grid-template-columns:repeat(3,1fr);gap:32px}}
+  .case h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px;line-height:1.15}
+  .case p{margin:0 0 10px;color:var(--ink-2)}
+  .case .stack{font-size:14px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+  .case a{color:var(--ink)}
+
+  .about{display:grid;grid-template-columns:1fr;gap:28px}
+  @media(min-width:760px){.about{grid-template-columns:1.1fr .9fr;gap:56px}}
+  .about p{max-width:58ch}
+  .facts{border-top:1px solid var(--line)}
+  .facts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .facts dt{color:var(--ink-2);margin:0}
+  .facts dd{margin:0}
+
+  .contact{padding:72px 0 40px;border-bottom:0}
+  .contact h2{max-width:20ch}
+  .contact p{max-width:58ch;color:var(--ink-2)}
+  .contact .mail{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,3.4vw,40px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--cobalt);display:inline-block;margin:10px 0 20px}
+  .contact .mail:hover{color:var(--cobalt)}
+  footer{padding:24px 0 48px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line)}
+  footer span{display:inline-block;margin-right:18px}
+
+  header.top{flex-wrap:wrap;gap:8px 16px}
+  nav{display:flex;flex-wrap:wrap;gap:4px 0}
+  .hero h1{max-width:20ch}
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr);gap:20px}}
+  .card{border:1px solid var(--line);border-radius:6px;padding:22px 20px;display:flex;flex-direction:column;background:color-mix(in srgb,var(--paper) 70%,white 30%)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .sample{background:color-mix(in srgb,var(--paper) 80%,black 20%)} }
+  .card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px;line-height:1.15}
+  .card p{margin:0 0 14px;color:var(--ink-2)}
+  .card .price{font-weight:600;color:var(--ink);margin:auto 0 6px;font-size:18px}
+  .card .price small{font-weight:400;color:var(--ink-2);font-size:14px}
+  .card a.more{font-weight:500}
+  .card.featured{border-color:var(--cobalt)}
+  .sample{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--paper) 70%,white 30%)}
+  .sample .bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+  .metrics{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line)}
+  @media(min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metrics div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+  .metrics b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:38px;line-height:1.1}
+  .metrics b.bad{color:var(--flag)}
+  .metrics span{font-size:14px;color:var(--ink-2)}
+  .sample ul{margin:0;padding:18px 20px 18px 38px}
+  .sample li{margin:0 0 8px}
+  .sample li:last-child{margin:0}
+  .steps{counter-reset:s;display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .step{padding:24px 0 24px 52px;border-bottom:1px solid var(--line);position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:20px;font-family:"Instrument Serif",Georgia,serif;font-size:36px;color:var(--cobalt);line-height:1}
+  .step h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 6px}
+  .step p{margin:0;max-width:62ch;color:var(--ink-2)}
+  .plans{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr)}}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;padding-right:24px;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";position:absolute;right:0;top:0;color:var(--cobalt);font-size:22px;line-height:1.2}
+  details[open] summary:after{content:"\2212"}
+  details p{margin:10px 0 0;max-width:64ch;color:var(--ink-2)}
+  .why p{max-width:62ch}
+  .cta.secondary{margin-left:0;margin-top:10px}
+  @media(min-width:520px){.cta.secondary{margin-left:12px;margin-top:0}}
+
+  .aside a{color:var(--cobalt)}
+  .crumbs{font-size:14.5px;color:var(--ink-2);margin:0 0 18px}
+  .tablewrap{overflow-x:auto;border-top:1px solid var(--line)}
+  table.prices{width:100%;border-collapse:collapse;font-size:16px;min-width:640px}
+  table.prices th,table.prices td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.prices th{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  table.prices td:nth-child(3){white-space:nowrap;font-weight:600}
+  table.prices td small{display:block;color:var(--ink-2);font-weight:400;font-size:14.5px}
+  .branch{margin:10px 0 0;padding:0;list-style:none}
+  .branch li{margin:6px 0;padding-left:0;color:var(--ink-2)}
+  .branch li b{color:var(--ink)}
+  .plain{margin:12px 0 0;padding-left:20px;color:var(--ink-2);max-width:62ch}
+  .plain li{margin:6px 0}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Claude Code and AI agents training for development teams",
+  "serviceType": "In-company training on AI coding tools",
+  "description": "In-company Claude Code training for development teams: a 16-hour hands-on course on your own repo, and shared team agents. Course from €3,900 + VAT.",
+  "url": "https://protforge.com/en/claude-code-training/",
+  "inLanguage": "en",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://protforge.com/#org",
+    "name": "ProtForge",
+    "url": "https://protforge.com"
+  },
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "Spain"
+    },
+    {
+      "@type": "Place",
+      "name": "European Union"
+    },
+    {
+      "@type": "Country",
+      "name": "United States"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "In-company course “Claude Code in practice”",
+      "price": "3900",
+      "priceCurrency": "EUR",
+      "description": "16-hour live course for a group of up to 12, with hands-on labs on the team's own stack and repository. Starting price, plus VAT."
+    },
+    {
+      "@type": "Offer",
+      "name": "Team agent setup",
+      "price": "7500",
+      "priceCurrency": "EUR",
+      "description": "Two to three weeks at a fixed price: specialised shared agents with permissions, cost control and documentation. Starting price, plus VAT."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you only teach Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code is the focus, but the principles carry over to other tools such as Copilot or Cursor: give good context, review with judgement, write tests and control permissions. If your team uses another tool, we talk it through before fixing the programme."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it be done remotely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The training is live, remote or on-site in Barcelona and Valencia. Remotely it works well as four sessions of four hours; on-site, as two days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What language is it taught in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "English or Spanish, depending on the team. The material can be delivered in either."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the team need to prepare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Claude account for each person and a repository to practise on, which can be a real one, a copy or a similar one. If there are network or software-installation restrictions, let us know in advance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it be adapted to our stack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The labs run on your languages, frameworks and conventions. Before the training we go through with you which exercises make the most sense."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">Prot<em>Forge</em></a>
+    <nav aria-label="Sections">
+      <a href="#who">Who it&#x27;s for</a>
+      <a href="#course">The course</a>
+      <a href="#agents">Team agents</a>
+      <a href="#how">How we work</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="/es/formacion-claude-code/" hreflang="es">Español</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Claude Code and AI agents training for development teams</h1>
+    <p class="lede">Many teams already use Claude Code or another AI coding agent, and everyone uses it differently: uneven results, token spend that keeps climbing, and generated code someone still has to review. We run hands-on training on your own code and, if you want to go further, set up shared agents for the whole team.</p>
+    <a class="cta" href="mailto:hello@protforge.com?subject=Claude%20Code%20training">Ask about the training</a>
+    <a class="cta secondary" href="#course">See the programme</a>
+    <p class="aside">Updated: 14 December 2026</p>
+  </div>
+
+  <section id="who">
+    <h2>Who it&#x27;s for</h2>
+    <p class="intro">Software teams that already use Claude Code or similar tools, or want to start on the right foot.</p>
+    <div class="practices">
+      <div class="practice">
+        <div><h3>Uneven results</h3></div>
+        <div><p>One person gets a lot out of the agent and another gives up after two tries. Without a shared way of working there is no way to tell what actually works.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Token spend out of control</h3></div>
+        <div><p>Endless sessions, unnecessary context and the most expensive model for tasks that don&#x27;t need it. It can be cut a lot without losing quality.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Everyone in their own world</h3></div>
+        <div><p>Each person with their own CLAUDE.md, their own shortcuts and their own safety rules, or none at all. What one person learns doesn&#x27;t reach the others.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="course">
+    <h2>In-company course “Claude Code in practice”</h2>
+    <p class="intro">Live training, remote or on-site in Barcelona and Valencia, in English or Spanish. It is 16 hours, over two days or four sessions of four hours, for a group of up to 12 people.</p>
+    <div class="practices">
+      <div class="practice">
+        <div><h3>Setup and ways of working</h3></div>
+        <div><p>Installation and configuration, the CLAUDE.md file and project memory, permission modes, and the plan-first, execute-after workflow. This is what stops the agent improvising in every session.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Labs on your own repository</h3></div>
+        <div><p>We work on your stack and your code, not toy examples. The loop is always the same: generate, review, test, correct.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Typical errors in AI-generated code</h3></div>
+        <div><p>Invented APIs, missing edge cases, unsafe SQL, over-broad cloud permissions. We learn to spot them in review and to ask for code in a way that produces fewer of them.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Tests first, and legacy code</h3></div>
+        <div><p>Writing the tests before asking for the change, and using the agent to refactor legacy code with a safety net that makes the result verifiable.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Commands, skills, subagents, hooks and MCP</h3></div>
+        <div><p>How to turn the team&#x27;s conventions into custom slash commands, skills, subagents, hooks and MCP servers, so they don&#x27;t depend on everyone remembering them.</p></div>
+      </div>
+      <div class="practice">
+        <div><h3>Safe use with company code</h3></div>
+        <div><p>Secrets, personal data and what not to paste into a session; what the agent may run and what it may not. Plus cost and token control.</p></div>
+      </div>
+    </div>
+    <p class="aside">At the end the team keeps the exercise repository, a starter kit with a team CLAUDE.md and a few skills, and a review checklist for AI-generated code.</p>
+    <p class="aside"><b>From €3,900 + VAT per group of up to 12 people.</b></p>
+  </section>
+
+  <section id="agents">
+    <h2>Shared agents for the team</h2>
+    <p class="intro">Once everyone has their own skills and prompts, the next step is turning them into agents the whole team can use. Two to three weeks, at a fixed price.</p>
+    <div class="why">
+      <p>We build specialised agents, each with its own context and its own permissions, that can be triggered from Slack or Teams. They can have access to the mailbox and to the team&#x27;s knowledge base, whether Obsidian, Notion or Confluence, with different permissions per person.</p>
+      <p>We include routing across models by task to keep token spend down, and a cost dashboard. We finish with documentation and a handover session so the team can maintain it without us.</p>
+    </div>
+    <p class="aside"><b>From €7,500 + VAT, with scope and timeline fixed before we start.</b></p>
+  </section>
+
+  <section id="how">
+    <h2>How we work</h2>
+    <p class="intro">No fixed catalogue: the course is prepared around your stack.</p>
+    <div class="steps">
+      <div class="step"><h3>A 30-minute call</h3><p>You tell us what you use, what problems you see and the team&#x27;s level. We tell you whether the training fits or something else would serve you better.</p></div>
+      <div class="step"><h3>We prepare the material around your stack</h3><p>Before the training we ask for access to a practice repository, or build one similar to yours, and adjust the exercises to what you do.</p></div>
+      <div class="step"><h3>Training and handover of the material</h3><p>We deliver the course and leave the starter kit and the checklist. If you want to continue, the team agent setup is quoted separately.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="intro">Scope written down before we start, no billing by the hour.</p>
+    <div class="plans">
+      <div class="card featured">
+        <h3>Course “Claude Code in practice”</h3>
+        <p>16 live hours, group of up to 12, hands-on labs on your repository. Remote or on-site in Barcelona and Valencia.</p>
+        <div class="price"><small>from</small> €3,900 + VAT</div>
+      </div>
+      <div class="card">
+        <h3>Team agent setup</h3>
+        <p>Shared agents with permissions, cost control and documentation. Two to three weeks.</p>
+        <div class="price"><small>from</small> €7,500 + VAT</div>
+      </div>
+    </div>
+    <p class="aside">The course price is per group, not per person. See also our other <a href="/en/services/">services</a>, including AI training for non-technical teams.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Do you only teach Claude Code?</summary><p>Claude Code is the focus, but the principles carry over to other tools such as Copilot or Cursor: give good context, review with judgement, write tests and control permissions. If your team uses another tool, we talk it through before fixing the programme.</p></details>
+    <details><summary>Can it be done remotely?</summary><p>Yes. The training is live, remote or on-site in Barcelona and Valencia. Remotely it works well as four sessions of four hours; on-site, as two days.</p></details>
+    <details><summary>What language is it taught in?</summary><p>English or Spanish, depending on the team. The material can be delivered in either.</p></details>
+    <details><summary>What does the team need to prepare?</summary><p>A Claude account for each person and a repository to practise on, which can be a real one, a copy or a similar one. If there are network or software-installation restrictions, let us know in advance.</p></details>
+    <details><summary>Can it be adapted to our stack?</summary><p>Yes. The labs run on your languages, frameworks and conventions. Before the training we go through with you which exercises make the most sense.</p></details>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Tell us how your team works</h2>
+    <p>A couple of lines on team size, stack and what worries you most: quality, cost or lack of shared practice. We reply within one business day and tell you honestly whether it fits.</p>
+    <a class="mail" href="mailto:hello@protforge.com?subject=Claude%20Code%20training">hello@protforge.com</a>
+    <p>We take on few engagements at a time so each one gets direct attention.</p>
+  </section>
+  <footer>
+    <span>PROTFORGE SL</span>
+    <span>Barcelona, Spain</span>
+    <span>NIF B75512434</span>
+    <span>© 2026</span>
+    <span><a href="/legal/">Legal</a></span>
+    <span><a href="/en/services/">Services</a></span>
+    <span><a href="/en/ai-visibility/">AI visibility</a></span>
+    <span><a href="/es/ley-ia/" hreflang="es">Ley de IA (ES)</a></span>
+  </footer>
+</div>
+</body>
+</html>
