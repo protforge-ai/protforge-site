@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subrayador académico | ProtForge</title>
+<link rel="canonical" href="https://protforge.com/tools/highlighter/">
+<meta name="description" content="Extensión de Chrome para subrayar y anotar páginas web y PDF con sincronización y exportación a Markdown, Notion y Zotero (RIS), una alternativa a Weava.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/brand/protforge-logo-400.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProtForge">
+<meta property="og:title" content="Subrayador académico | ProtForge">
+<meta property="og:description" content="Extensión de Chrome para subrayar y anotar páginas web y PDF con sincronización y exportación a Markdown, Notion y Zotero (RIS), una alternativa a Weava.">
+<meta property="og:url" content="https://protforge.com/tools/highlighter/">
+<meta property="og:image" content="https://protforge.com/brand/protforge-logo-400.png">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  /* No webfont: loading one from fonts.googleapis.com transfers the visitor's IP to a
+     third country before consent, which an ES company cannot do on a page with no banner. */
+  :root{--paper:#F2F4F3;--ink:#0F2420;--ink-2:#3B4E49;--line:#C9D2CE;--cobalt:#1E3FB8;--flag:#C8471B;--ok:#1D7A4E;--mark:#FFF1C2;--max:1080px;--sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif}
+  @media (prefers-color-scheme: dark){:root{--paper:#0F1B18;--ink:#EDF2EF;--ink-2:#A9B8B2;--line:#2A3D37;--cobalt:#8FA8FF;--flag:#FF8A5B;--ok:#5CC48E;--mark:#3A3414}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--paper);padding:8px;z-index:10}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 32px}}
+  header.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;padding:28px 0 0}
+  .wordmark{font-family:var(--serif);font-size:28px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+  .wordmark em{font-style:italic;color:var(--cobalt)}
+  nav a{margin-left:22px;font-size:15px;color:var(--ink-2);text-decoration:none}
+  nav a:hover{color:var(--ink);text-decoration:underline}
+  @media(max-width:600px){nav a{margin-left:14px;font-size:14px}}
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.6vw,62px);line-height:1.04;letter-spacing:-.015em;margin:0 0 22px;max-width:20ch}
+  .hero p.lede{font-size:clamp(18px,2vw,21px);max-width:58ch;color:var(--ink-2);margin:0 0 30px}
+  .badge{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--ink-2);margin:0 0 18px}
+  .cta{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:4px;text-decoration:none;font-weight:500;font-size:16px}
+  .cta:hover{background:var(--cobalt);color:#fff}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 14px}
+  section p,section ol,section ul{max-width:64ch}
+  .steps{padding-left:22px}.steps li{margin:8px 0}
+  .related{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+  .price{border-top:1px solid var(--line);max-width:640px}
+  .price div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .price b{font-weight:600}
+  .muted{color:var(--ink-2);font-size:15px}
+  .notice{border-left:3px solid var(--flag);background:var(--mark);padding:12px 16px;border-radius:0 4px 4px 0;max-width:64ch;font-size:15.5px}
+  .notice b{color:var(--ink)}
+  details{border-bottom:1px solid var(--line);padding:12px 0;max-width:64ch}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 0}
+  .grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .card{padding:22px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:760px){.card{display:grid;grid-template-columns:240px 1fr 140px;gap:32px;align-items:baseline}}
+  .card h2{font-size:26px;margin:0}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--cobalt)}
+  .card p{margin:0;color:var(--ink-2)}
+  .legal h1{font-family:var(--serif);font-weight:400;font-size:42px;margin:48px 0 8px}
+  .legal h2{font-size:26px;margin:32px 0 8px}
+  .legal{padding-bottom:48px}.legal p,.legal li{max-width:68ch}
+  .todo{background:var(--mark);padding:0 4px;border-radius:2px}
+  footer{padding:24px 0 48px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line)}
+  footer span{display:inline-block;margin-right:18px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ProtForge Subrayador académico",
+  "description": "Extensión de Chrome para subrayar y anotar páginas web y PDF con sincronización y exportación a Markdown, Notion y Zotero (RIS), una alternativa a Weava.",
+  "url": "https://protforge.com/tools/highlighter/",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome",
+  "inLanguage": [
+    "es",
+    "en"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "PROTFORGE SL",
+    "url": "https://protforge.com/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "Hasta 3 documentos: Gratis"
+    },
+    {
+      "@type": "Offer",
+      "description": "Documentos ilimitados: 4,99 €/mes"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">Prot<em>Forge</em></a>
+    <nav aria-label="Principal">
+      <a href="/tools/">Herramientas</a>
+      <a href="/legal/">Quiénes somos</a>
+      <a href="mailto:hello@protforge.com">Contacto</a>
+    </nav>
+  </header>
+  <main id="main">
+
+<div class="hero">
+  <span class="badge">Extensión de Chrome, próximamente</span>
+  <h1>Subraya páginas web y PDF, y llévate las notas a donde trabajas</h1>
+  <p class="lede">Una alternativa a Weava para investigadores. Subrayados y notas sincronizados, visor de PDF integrado y exportación a Markdown, Notion y Zotero.</p>
+  <a class="cta" href="https://chromewebstore.google.com/">Ver en Chrome Web Store</a>
+  <p class="muted"><a href="#en">English version below</a></p>
+</div>
+<section id="es">
+
+  <h2>El problema</h2>
+  <p>Las notas de lectura acaban dispersas entre pestañas, PDF y capturas, y no llegan a tu gestor de referencias. Cambiar de herramienta de subrayado no debería costarte tus notas.</p>
+  <h2>Cómo funciona</h2>
+  <ol class="steps"><li>Instala la extensión y subraya en cualquier página o en su visor de PDF.</li><li>Tus subrayados y notas se sincronizan con tu cuenta.</li><li>Exporta a Markdown, a Notion o a RIS para Zotero.</li></ol>
+  <h2 id="precio">Precio (precio provisional)</h2>
+  <div class="price"><div><span>Hasta 3 documentos</span><b>Gratis</b></div><div><span>Documentos ilimitados</span><b>4,99 €/mes</b></div></div>
+  <p class="muted">Precio provisional.</p>
+  
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Puedo exportar mis notas si cancelo?</summary><p>Sí, la exportación siempre está disponible.</p></details><details><summary>¿Está ya en la tienda?</summary><p>Pendiente de revisión de Chrome Web Store.</p></details>
+
+  <p><a class="cta" href="https://chromewebstore.google.com/">Ver en Chrome Web Store</a></p>
+  
+</section>
+<section id="en" lang="en">
+  <h2>Highlight web pages and PDFs, and take your notes where you work</h2>
+  <p class="lede">A Weava alternative for researchers. Synced highlights and notes, a built-in PDF viewer and export to Markdown, Notion and Zotero.</p>
+
+  <h2>The problem</h2>
+  <p>Reading notes end up scattered across tabs, PDFs and screenshots and never reach your reference manager. Switching highlighters should not cost you your notes.</p>
+  <h2>How it works</h2>
+  <ol class="steps"><li>Install the extension and highlight on any page or in its PDF viewer.</li><li>Your highlights and notes sync to your account.</li><li>Export to Markdown, Notion or RIS for Zotero.</li></ol>
+  <h2 id="pricing">Pricing (provisional price)</h2>
+  <div class="price"><div><span>Up to 3 documents</span><b>Free</b></div><div><span>Unlimited documents</span><b>4.99 EUR/month</b></div></div>
+  <p class="muted">Provisional price.</p>
+  
+  <h2>FAQ</h2>
+  <details><summary>Can I export my notes if I cancel?</summary><p>Yes, export is always available.</p></details>
+
+  <p><a class="cta" href="https://chromewebstore.google.com/">View on Chrome Web Store</a></p>
+</section>
+
+  </main>
+  <footer>
+    <span>© ProtForge SL</span>
+    <span><a href="/tools/legal/aviso-legal/">Aviso legal</a></span><span><a href="/tools/legal/privacidad/">Política de privacidad</a></span><span><a href="/tools/legal/terminos/">Términos del servicio</a></span><span><a href="/tools/legal/cookies/">Política de cookies</a></span>
+    <span><a href="mailto:hello@protforge.com">hello@protforge.com</a></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extracción por esquema JSON | ProtForge</title>
+<link rel="canonical" href="https://protforge.com/tools/extract/">
+<meta name="description" content="Extracción de datos de PDF e imágenes guiada por JSON Schema, con JSON validado, confianza por campo, fragmento de origen y marcas de revisión.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/brand/protforge-logo-400.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProtForge">
+<meta property="og:title" content="Extracción por esquema JSON | ProtForge">
+<meta property="og:description" content="Extracción de datos de PDF e imágenes guiada por JSON Schema, con JSON validado, confianza por campo, fragmento de origen y marcas de revisión.">
+<meta property="og:url" content="https://protforge.com/tools/extract/">
+<meta property="og:image" content="https://protforge.com/brand/protforge-logo-400.png">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  /* No webfont: loading one from fonts.googleapis.com transfers the visitor's IP to a
+     third country before consent, which an ES company cannot do on a page with no banner. */
+  :root{--paper:#F2F4F3;--ink:#0F2420;--ink-2:#3B4E49;--line:#C9D2CE;--cobalt:#1E3FB8;--flag:#C8471B;--ok:#1D7A4E;--mark:#FFF1C2;--max:1080px;--sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif}
+  @media (prefers-color-scheme: dark){:root{--paper:#0F1B18;--ink:#EDF2EF;--ink-2:#A9B8B2;--line:#2A3D37;--cobalt:#8FA8FF;--flag:#FF8A5B;--ok:#5CC48E;--mark:#3A3414}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--paper);padding:8px;z-index:10}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 32px}}
+  header.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;padding:28px 0 0}
+  .wordmark{font-family:var(--serif);font-size:28px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+  .wordmark em{font-style:italic;color:var(--cobalt)}
+  nav a{margin-left:22px;font-size:15px;color:var(--ink-2);text-decoration:none}
+  nav a:hover{color:var(--ink);text-decoration:underline}
+  @media(max-width:600px){nav a{margin-left:14px;font-size:14px}}
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.6vw,62px);line-height:1.04;letter-spacing:-.015em;margin:0 0 22px;max-width:20ch}
+  .hero p.lede{font-size:clamp(18px,2vw,21px);max-width:58ch;color:var(--ink-2);margin:0 0 30px}
+  .badge{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--ink-2);margin:0 0 18px}
+  .cta{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:4px;text-decoration:none;font-weight:500;font-size:16px}
+  .cta:hover{background:var(--cobalt);color:#fff}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 14px}
+  section p,section ol,section ul{max-width:64ch}
+  .steps{padding-left:22px}.steps li{margin:8px 0}
+  .related{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+  .price{border-top:1px solid var(--line);max-width:640px}
+  .price div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .price b{font-weight:600}
+  .muted{color:var(--ink-2);font-size:15px}
+  .notice{border-left:3px solid var(--flag);background:var(--mark);padding:12px 16px;border-radius:0 4px 4px 0;max-width:64ch;font-size:15.5px}
+  .notice b{color:var(--ink)}
+  details{border-bottom:1px solid var(--line);padding:12px 0;max-width:64ch}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 0}
+  .grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .card{padding:22px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:760px){.card{display:grid;grid-template-columns:240px 1fr 140px;gap:32px;align-items:baseline}}
+  .card h2{font-size:26px;margin:0}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--cobalt)}
+  .card p{margin:0;color:var(--ink-2)}
+  .legal h1{font-family:var(--serif);font-weight:400;font-size:42px;margin:48px 0 8px}
+  .legal h2{font-size:26px;margin:32px 0 8px}
+  .legal{padding-bottom:48px}.legal p,.legal li{max-width:68ch}
+  .todo{background:var(--mark);padding:0 4px;border-radius:2px}
+  footer{padding:24px 0 48px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line)}
+  footer span{display:inline-block;margin-right:18px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ProtForge Extracción por esquema JSON",
+  "description": "Extracción de datos de PDF e imágenes guiada por JSON Schema, con JSON validado, confianza por campo, fragmento de origen y marcas de revisión.",
+  "url": "https://protforge.com/tools/extract/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web, API",
+  "inLanguage": [
+    "es",
+    "en"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "PROTFORGE SL",
+    "url": "https://protforge.com/"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "description": "Documento: desde 0,05 €"
+    },
+    {
+      "@type": "Offer",
+      "description": "1.000 documentos: desde 50 €"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">Prot<em>Forge</em></a>
+    <nav aria-label="Principal">
+      <a href="/tools/">Herramientas</a>
+      <a href="/legal/">Quiénes somos</a>
+      <a href="mailto:hello@protforge.com">Contacto</a>
+    </nav>
+  </header>
+  <main id="main">
+
+<div class="hero">
+  <span class="badge">Actor de Apify y API, próximamente</span>
+  <h1>Define el esquema, recibe JSON validado con su origen</h1>
+  <p class="lede">Cualquier PDF o imagen, un JSON Schema, y un resultado que cumple el esquema con la confianza y el fragmento de texto de donde sale cada campo.</p>
+  <a class="cta" href="https://apify.com/protforge/extract">Probar en Apify</a>
+  <p class="muted"><a href="#en">English version below</a></p>
+</div>
+<section id="es">
+
+  <h2>El problema</h2>
+  <p>Los modelos extraen datos, pero inventan campos y no dicen de dónde salen. Sin origen ni confianza, cada dato obliga a una revisión manual completa.</p>
+  <h2>Cómo funciona</h2>
+  <ol class="steps"><li>Envía el documento y tu JSON Schema.</li><li>Extraemos con el modelo más barato que valide el esquema y escalamos solo si falla.</li><li>Recibes el JSON, la confianza por campo, el fragmento de origen y marcas de revisión.</li></ol>
+  <h2 id="precio">Precio (precio provisional)</h2>
+  <div class="price"><div><span>Documento</span><b>desde 0,05 €</b></div><div><span>1.000 documentos</span><b>desde 50 €</b></div></div>
+  <p class="muted">Precio provisional por evento de Apify y por la API; documentos muy largos pueden costar más.</p>
+  
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Qué pasa si falta un dato?</summary><p>El campo se devuelve vacío y marcado para revisión; no se inventa.</p></details><details><summary>¿Mis documentos se usan para entrenar modelos?</summary><p>No; se eliminan a las 24 horas.</p></details>
+
+  <p><a class="cta" href="https://apify.com/protforge/extract">Probar en Apify</a></p>
+  
+</section>
+<section id="en" lang="en">
+  <h2>Define the schema, get validated JSON with its source</h2>
+  <p class="lede">Any PDF or image plus a JSON Schema, and a result that satisfies the schema with confidence and the source span for each field.</p>
+
+  <h2>The problem</h2>
+  <p>Models extract data but invent fields and never say where they came from. Without source or confidence, every value needs a full manual check.</p>
+  <h2>How it works</h2>
+  <ol class="steps"><li>Send the document and your JSON Schema.</li><li>We extract with the cheapest model that validates and escalate only on failure.</li><li>You get the JSON, per-field confidence, the source span and review flags.</li></ol>
+  <h2 id="pricing">Pricing (provisional price)</h2>
+  <div class="price"><div><span>Document</span><b>from 0.05 EUR</b></div><div><span>1</span><b>from 50 EUR</b></div></div>
+  <p class="muted">Provisional pay-per-event and API price; very long documents may cost more.</p>
+  
+  <h2>FAQ</h2>
+  <details><summary>What if a value is missing?</summary><p>The field is returned empty and flagged for review; it is never invented.</p></details>
+
+  <p><a class="cta" href="https://apify.com/protforge/extract">Try it on Apify</a></p>
+</section>
+
+  </main>
+  <footer>
+    <span>© ProtForge SL</span>
+    <span><a href="/tools/legal/aviso-legal/">Aviso legal</a></span><span><a href="/tools/legal/privacidad/">Política de privacidad</a></span><span><a href="/tools/legal/terminos/">Términos del servicio</a></span><span><a href="/tools/legal/cookies/">Política de cookies</a></span>
+    <span><a href="mailto:hello@protforge.com">hello@protforge.com</a></span>
+  </footer>
+</div>
+</body>
+</html>
