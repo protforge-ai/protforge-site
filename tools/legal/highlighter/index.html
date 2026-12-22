@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy: ProtForge Highlighter | ProtForge</title>
+<link rel="canonical" href="https://protforge.com/tools/legal/highlighter/">
+<meta name="description" content="What the ProtForge Highlighter Chrome extension stores, where, and how to delete it.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/brand/protforge-logo-400.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProtForge">
+<meta property="og:title" content="Privacy policy: ProtForge Highlighter | ProtForge">
+<meta property="og:description" content="What the ProtForge Highlighter Chrome extension stores, where, and how to delete it.">
+<meta property="og:url" content="https://protforge.com/tools/legal/highlighter/">
+<meta property="og:image" content="https://protforge.com/brand/protforge-logo-400.png">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>
+  /* No webfont: loading one from fonts.googleapis.com transfers the visitor's IP to a
+     third country before consent, which an ES company cannot do on a page with no banner. */
+  :root{--paper:#F2F4F3;--ink:#0F2420;--ink-2:#3B4E49;--line:#C9D2CE;--cobalt:#1E3FB8;--flag:#C8471B;--ok:#1D7A4E;--mark:#FFF1C2;--max:1080px;--sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif}
+  @media (prefers-color-scheme: dark){:root{--paper:#0F1B18;--ink:#EDF2EF;--ink-2:#A9B8B2;--line:#2A3D37;--cobalt:#8FA8FF;--flag:#FF8A5B;--ok:#5CC48E;--mark:#3A3414}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--paper);padding:8px;z-index:10}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+  @media(min-width:760px){.wrap{padding:0 32px}}
+  header.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;padding:28px 0 0}
+  .wordmark{font-family:var(--serif);font-size:28px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+  .wordmark em{font-style:italic;color:var(--cobalt)}
+  nav a{margin-left:22px;font-size:15px;color:var(--ink-2);text-decoration:none}
+  nav a:hover{color:var(--ink);text-decoration:underline}
+  @media(max-width:600px){nav a{margin-left:14px;font-size:14px}}
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.6vw,62px);line-height:1.04;letter-spacing:-.015em;margin:0 0 22px;max-width:20ch}
+  .hero p.lede{font-size:clamp(18px,2vw,21px);max-width:58ch;color:var(--ink-2);margin:0 0 30px}
+  .badge{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--ink-2);margin:0 0 18px}
+  .cta{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:4px;text-decoration:none;font-weight:500;font-size:16px}
+  .cta:hover{background:var(--cobalt);color:#fff}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 14px}
+  section p,section ol,section ul{max-width:64ch}
+  .steps{padding-left:22px}.steps li{margin:8px 0}
+  .related{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+  .price{border-top:1px solid var(--line);max-width:640px}
+  .price div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .price b{font-weight:600}
+  .muted{color:var(--ink-2);font-size:15px}
+  .notice{border-left:3px solid var(--flag);background:var(--mark);padding:12px 16px;border-radius:0 4px 4px 0;max-width:64ch;font-size:15.5px}
+  .notice b{color:var(--ink)}
+  details{border-bottom:1px solid var(--line);padding:12px 0;max-width:64ch}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 0}
+  .grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .card{padding:22px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:760px){.card{display:grid;grid-template-columns:240px 1fr 140px;gap:32px;align-items:baseline}}
+  .card h2{font-size:26px;margin:0}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--cobalt)}
+  .card p{margin:0;color:var(--ink-2)}
+  .legal h1{font-family:var(--serif);font-weight:400;font-size:42px;margin:48px 0 8px}
+  .legal h2{font-size:26px;margin:32px 0 8px}
+  .legal{padding-bottom:48px}.legal p,.legal li{max-width:68ch}
+  .todo{background:var(--mark);padding:0 4px;border-radius:2px}
+  footer{padding:24px 0 48px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line)}
+  footer span{display:inline-block;margin-right:18px}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/">Prot<em>Forge</em></a>
+    <nav aria-label="Principal">
+      <a href="/tools/">Herramientas</a>
+      <a href="/legal/">Quiénes somos</a>
+      <a href="mailto:hello@protforge.com">Contacto</a>
+    </nav>
+  </header>
+  <main id="main">
+
+<article class="legal" lang="en">
+<h1>Privacy policy: ProtForge Highlighter</h1>
+<p class="muted">Last updated: 22 December 2026. This page covers the Chrome extension. The <a href="/tools/legal/privacidad/">general privacy policy</a> (in Spanish) covers the rest of the service.</p>
+<h2>Who is responsible</h2>
+<p>PROTFORGE SL, CIF B75512434, Avenida de Aragón 29, puerta 5, 46010 Valencia. Contact: <a href="mailto:hello@protforge.com">hello@protforge.com</a>.</p>
+<h2>What we store</h2>
+<ul>
+  <li><b>Without signing in:</b> your highlights stay on your device. Nothing is sent to us.</li>
+  <li><b>When you sign in:</b> your email address, and for each highlight the highlighted text with a little surrounding text, its position, colour, your note and tags, the address and title of the page (or the DOI or fingerprint of the PDF), and dates.</li>
+  <li><b>On your device only:</b> the key that connects the extension to your account.</li>
+</ul>
+<p>We use this only to sync and export your highlights. The legal basis is the performance of our contract with you.</p>
+<h2>What we do not do</h2>
+<p>No AI processing, no advertising, no analytics and no selling of data. The extension does not record the pages you visit: it stores the address of a page only when you highlight something on it. It reads page text only where you highlight, or on pages where you enabled automatic display, and only to place your highlights.</p>
+<h2>Where it is kept and who helps us</h2>
+<ul>
+  <li><b>Hetzner Online</b> (Germany, EU): server and database.</li>
+  <li><b>Cloudflare</b> (USA): encrypted backups, deleted after 14 days.</li>
+  <li><b>Resend</b> (USA, sending from the EU): sign-in emails.</li>
+  <li><b>Polar</b> (USA): payments, if you buy a subscription. It receives your email and payment data, not your highlights.</li>
+</ul>
+<p>International transfers rely on the EU-US Data Privacy Framework where the provider is certified and otherwise on the European Commission's standard contractual clauses.</p>
+<h2>Permissions</h2>
+<p>Access to all sites is optional. Chrome asks for it only if you turn on automatic display of highlights or opening PDF links in the built-in viewer, and you can withdraw it at any time.</p>
+<h2>Deleting your data</h2>
+<p>Deleting a highlight, or a document in the options page, erases its text, notes and tags from our database once the extension syncs. We keep a record that it was deleted, with the page address, so that your other devices delete it too. To delete your account and everything in it, write to <a href="mailto:hello@protforge.com">hello@protforge.com</a>. Backups are deleted after 14 days.</p>
+<h2>Your rights</h2>
+<p>You can export your highlights at any time from the extension. To exercise your rights of access, rectification, erasure, objection, restriction and portability, write to <a href="mailto:hello@protforge.com">hello@protforge.com</a>. You can also complain to the Spanish data protection authority (aepd.es).</p>
+<h2>Chrome Web Store</h2>
+<p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+</article>
+
+  </main>
+  <footer>
+    <span>© ProtForge SL</span>
+    <span><a href="/tools/legal/aviso-legal/">Aviso legal</a></span><span><a href="/tools/legal/privacidad/">Política de privacidad</a></span><span><a href="/tools/legal/terminos/">Términos del servicio</a></span><span><a href="/tools/legal/cookies/">Política de cookies</a></span>
+    <span><a href="mailto:hello@protforge.com">hello@protforge.com</a></span>
+  </footer>
+</div>
+</body>
+</html>
