@@ -114,16 +114,17 @@ with pdfplumber.open("searchable.pdf") as pdf:
     for page in pdf.pages:
         tables = page.extract_tables() or page.extract_tables(BORDERLESS)
         for table in tables:
-            rows.extend(table)
+            rows += [row for row in table if any((cell or "").strip(" |") for cell in row)]
 
 header, body = rows[0], [row for row in rows[1:] if row != rows[0]]
 print(header)
 print(len(body), "rows")</code></pre>
-  <p>By default pdfplumber looks for drawn lines. In a scan those lines are part of the picture, so the second attempt uses the alignment of the words. That also handles borderless tables. The last lines join a table that continues over several pages and drop the repeated header; use them only when the file holds a single table.</p>
+  <p>By default pdfplumber looks for drawn lines. In a scan those lines are part of the picture, so the second attempt uses the alignment of the words. That also handles borderless tables. In scans it also returns empty rows between the real ones, so the code drops them. The last lines join a table that continues over several pages and drop the repeated header; use them only when the file holds a single table.</p>
   <h2>4. Check the numbers</h2>
   <p>OCR confuses 0 with O and 1 with l, and it can drop a decimal point. If the table has a total, add up the column and compare. It is the cheapest test there is.</p>
   <h2>Where this breaks</h2>
   <ul>
+    <li>OCR reads vertical borders as the character "|", which can end up as an extra column. In our test with a bordered bank table, it also split one heading in two: "Imp" and "orte". The amounts came out right, but the headings needed fixing by hand.</li>
     <li>Text alignment also finds "tables" in ordinary paragraphs, so filter by the number of columns.</li>
     <li>Cells with two lines of text become two rows.</li>
     <li>Spanish and other European numbers such as 1.234,56 stay as text until you convert them.</li>
