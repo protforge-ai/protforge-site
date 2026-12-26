@@ -117,5 +117,17 @@
     <span><a href="mailto:hello@protforge.com">hello@protforge.com</a></span>
   </footer>
 </div>
+<script>
+(function(){
+  if (navigator.webdriver || location.hostname !== "protforge.com") return;
+  var from = "";
+  try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+  function send(kind){
+    navigator.sendBeacon("https://app.protforge.com/v1/hit", JSON.stringify({p: location.pathname, k: kind, s: from}));
+  }
+  send("view");
+  document.querySelectorAll("a.cta").forEach(function(a){ a.addEventListener("click", function(){ send("cta"); }); });
+})();
+</script>
 </body>
 </html>
