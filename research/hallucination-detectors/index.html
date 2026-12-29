@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cheap hallucination checks — ProtForge research</title>
+<title>Hallucination detectors compared on 900 RAG answers — ProtForge</title>
 <link rel="canonical" href="https://protforge.com/research/hallucination-detectors/">
-<meta name="description" content="We benchmarked three cheap hallucination detectors on 900 human-annotated RAG answers from six LLMs (RAGTruth). They catch most hallucinations, but only by flagging about half of the correct answers too.">
+<meta name="description" content="We tested three free hallucination detectors on 900 labelled answers from six LLMs. The best one caught 86% of the bad answers and also flagged half of the good ones.">
 <meta name="robots" content="index,follow">
-<meta property="og:title" content="Cheap hallucination checks catch most errors, and half your good answers">
+<meta property="og:title" content="Hallucination detectors compared on 900 RAG answers">
 <meta property="og:description" content="A benchmark of lexical, numeric and NLI detectors on RAGTruth, with code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
   </header>
 
   <h1>Cheap hallucination checks catch most errors, and half of your good answers too</h1>
-  <p class="meta">ProtForge research · 29 October 2026 · code and data below</p>
+  <p class="meta">ProtForge research · 29 October 2026, text updated 29 December 2026 · code and data below</p>
 
   <p>Most teams with a RAG product reach for a cheap automatic check before they reach for a human review: does the answer use words the sources don't contain, does a small entailment model agree with it, do the numbers match. We measured how far those checks get on real model output, using 900 answers that people had already labelled sentence by sentence.</p>
 
@@ -74,6 +74,11 @@
       <li><b>What works depends on the task and the model.</b> On data-to-text the NLI model is at chance (0.50). On the weakest generator it was the best detector; on GPT-4 it was the worst.</li>
     </ol>
   </div>
+
+  <p>Shipping a product on top of an LLM? <a href="#measure">We can run this test on your own answers</a> in one week, for a fixed $1,500.</p>
+
+  <h2>What is a hallucination detector?</h2>
+  <p>It is a program that scores how well an AI answer is supported by the documents it was given. A high score means some part of the answer probably isn't in the sources. It doesn't check whether the sources are right, and it can't confirm facts that aren't in them.</p>
 
   <h2>Setup</h2>
   <p><a href="https://github.com/ParticleMedia/RAGTruth">RAGTruth</a> (Niu et al., ACL 2024, MIT licence) contains about 18,000 answers from six LLMs to retrieval-grounded prompts in three tasks: question answering, summarisation and data-to-text writing, with human-annotated hallucination spans. We call an answer hallucinated if it has at least one annotated span.</p>
@@ -164,8 +169,8 @@ groundcheck bench   # downloads RAGTruth, reproduces this page</pre>
   <h2>Citation</h2>
   <p class="note">Niu et al. (2024). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. ACL 2024. <a href="https://arxiv.org/abs/2401.00396">arXiv:2401.00396</a>.</p>
 
-  <div class="cta">
-    <p><b>Want your own number?</b> We run this measurement on your product in one week, for a fixed $1,500. You share 100–200 real queries with the documents behind them. You get back your hallucination rate by query type, the ten worst failures with their causes, and the evaluation harness in your repository so it keeps running in CI.</p>
+  <div class="cta" id="measure">
+    <p><b>Want your own number?</b> We run this measurement on your product in one week, for a fixed $1,500. You share 100–200 real queries with the documents behind them. You get back your hallucination rate by query type, the ten worst failures with their causes, and the evaluation harness in your repository so it keeps running in CI. For a chatbot or agent in production, see the <a href="/en/llm-evaluation-audit/">LLM evaluation audit</a>.</p>
     <p><a href="mailto:hello@protforge.com?subject=Evaluation%20sprint">hello@protforge.com</a></p>
   </div>
 
